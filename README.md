@@ -1,97 +1,214 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🎨 LED Controller App
 
-# Getting Started
+A custom React Native mobile app for controlling BJ_LED_M Bluetooth LED devices. Features intuitive RGB color control, brightness adjustment, preset colors, and audio-reactive lighting modes.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+<div align="center">
 
-## Step 1: Start Metro
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Bluetooth](https://img.shields.io/badge/Bluetooth-0082FC?style=for-the-badge&logo=bluetooth&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=ios&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+</div>
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## ✨ Features
 
-```sh
-# Using npm
-npm start
+### 🔗 **Bluetooth Connectivity**
+- Automatic discovery of BJ_LED_M devices
+- Persistent BLE connections with connection pooling
+- Multi-device support - control multiple LED strips simultaneously
+- Robust error handling and connection recovery
 
-# OR using Yarn
-yarn start
+### 🎨 **Advanced Color Control**
+- **Brightness Control**: Dedicated brightness slider with real-time feedback
+- **RGB Sliders**: Precise red, green, and blue color adjustment
+- **18 Preset Colors**: Quick access to popular colors including:
+  - Primary colors (Red, Green, Blue)
+  - Secondary colors (Yellow, Cyan, Magenta)
+  - Custom colors (Coral, Violet, Turquoise, Gold, etc.)
+- **Live Preview**: Real-time color preview with brightness visualization
+
+### 🎵 **Audio-Reactive Mode**
+- **Mic Mode**: Transform your LEDs into audio-reactive lighting
+- **Multiple Color Patterns**: Rainbow, Bass, and Energy modes
+- **Sensitivity Controls**: Adjustable audio sensitivity (Low/Med/High)
+- **Max Brightness Limiting**: Control maximum brightness for audio mode
+
+### 📱 **User Experience**
+- Clean, modern dark theme interface
+- Intuitive tab-based navigation (Devices, Control, Mic)
+- Real-time device status and connection feedback
+- Optimized for both iOS and Android
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+Make sure you have completed the [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment) guide.
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/SidmoGoesBrrr/led-controller-app.git
+   cd led-controller-app
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **iOS Setup** (iOS only)
+   ```bash
+   cd ios
+   bundle install
+   bundle exec pod install
+   cd ..
+   ```
+
+4. **Start Metro server**
+   ```bash
+   npm start
+   ```
+
+5. **Run the app**
+   
+   For Android:
+   ```bash
+   npm run android
+   ```
+   
+   For iOS:
+   ```bash
+   npm run ios
+   ```
+
+## 🔧 How to Use
+
+### 1. **Device Setup**
+- Navigate to the "Devices" tab
+- Tap "Start Scan" to discover nearby BJ_LED_M devices
+- Select your LED devices from the list
+- Multiple devices can be selected for synchronized control
+
+### 2. **Color Control**
+- Switch to the "Control" tab
+- Use the **Brightness** slider to adjust overall brightness (0-255)
+- Fine-tune colors with individual **RGB sliders**
+- Tap any **preset color** for instant color changes
+- Live preview shows your selected color and brightness
+
+### 3. **Audio-Reactive Mode**
+- Go to the "Mic" tab
+- Tap the microphone button to start audio listening
+- Choose from different color modes:
+  - 🌈 **Rainbow**: Cycles through full color spectrum
+  - 🔥 **Bass**: Red/orange colors for bass-heavy music
+  - ⚡ **Energy**: Blue/white for high-energy sounds
+- Adjust sensitivity and maximum brightness as needed
+
+## 🛠 Technical Details
+
+### Architecture
+- **React Native 0.81.1** with TypeScript
+- **Bluetooth Low Energy (BLE)** via `react-native-ble-plx`
+- **Persistent Connection Management** with connection pooling
+- **Sequential Command Processing** to prevent BLE interference
+- **MTU Optimization** for better data transmission
+
+### BLE Communication
+- Service discovery and characteristic caching
+- Custom command protocol for BJ_LED_M devices
+- Command format: `[0x69, 0x96, 0x05, 0x02, R, G, B, Brightness]`
+- Automatic connection recovery and error handling
+
+### Performance Features
+- Connection pooling for multiple devices
+- Characteristic caching to avoid repeated service discovery
+- Sequential command processing to prevent conflicts
+- Optimized timeout handling (10s connection, 100ms command delay)
+
+## 🎯 Supported Devices
+
+This app is specifically designed for **BJ_LED_M** Bluetooth LED controllers. These devices typically control:
+- LED light strips
+- RGB LED panels
+- Decorative LED fixtures
+- Custom LED installations
+
+## 🔧 Development
+
+### Project Structure
+```
+src/
+├── components/
+│   ├── ColorPicker.tsx    # RGB control and presets
+│   ├── DeviceList.tsx     # BLE device discovery
+│   └── MicMode.tsx        # Audio-reactive mode
+├── services/
+│   └── BLEService.ts      # Bluetooth communication
+└── App.tsx                # Main navigation
 ```
 
-## Step 2: Build and run your app
+### Key Dependencies
+- `react-native-ble-plx` - Bluetooth Low Energy
+- `@react-native-community/slider` - UI sliders
+- `react-native-safe-area-context` - Safe area handling
+- `@react-native-async-storage/async-storage` - Data persistence
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Contributing
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-### Android
+## 📱 Screenshots
 
-```sh
-# Using npm
-npm run android
+*Coming soon - screenshots of the app in action*
 
-# OR using Yarn
-yarn android
-```
+## 🐛 Troubleshooting
 
-### iOS
+### Common Issues
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+**BLE Connection Failed**
+- Ensure your LED device is powered on and in pairing mode
+- Check that Bluetooth permissions are granted
+- Try restarting the app and rescanning
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+**Commands Not Reaching LEDs**
+- Verify device selection in the Devices tab
+- Check Bluetooth connection stability
+- Ensure the LED device is within range
 
-```sh
-bundle install
-```
+**Audio Mode Not Working**
+- Grant microphone permissions when prompted
+- Check device volume and microphone functionality
+- Try adjusting sensitivity settings
 
-Then, and every time you update your native dependencies, run:
+### Debug Mode
+Enable console logging to see detailed BLE communication:
+- Open React Native debugger
+- Monitor console for connection and command logs
 
-```sh
-bundle exec pod install
-```
+## 📄 License
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+This project is open source and available under the [MIT License](LICENSE).
 
-```sh
-# Using npm
-npm run ios
+## 🙏 Acknowledgments
 
-# OR using Yarn
-yarn ios
-```
+- Built with [React Native](https://reactnative.dev/)
+- BLE communication powered by [react-native-ble-plx](https://github.com/dotintent/react-native-ble-plx)
+- UI components from [React Native Community](https://github.com/react-native-community)
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+<div align="center">
 
-## Step 3: Modify your app
+**🎨 Transform your space with custom LED lighting! 🎨**
 
-Now that you have successfully run the app, let's make changes!
+Made with ❤️ using React Native
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+</div>
