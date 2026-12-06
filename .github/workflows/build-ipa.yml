@@ -23,23 +23,24 @@ jobs:
 
       - name: Install CocoaPods dependencies
         working-directory: ios
+        run: pod install
+
+      - name: Disable fmt consteval for modern Apple Clang
+        working-directory: ios
         run: |
-          pod install
-          if [ -f Pods/fmt/include/fmt/base.h ]; then
-            python3 - <<'EOF'
+          python3 - <<'EOF'
           from pathlib import Path
 
-          base_h = Path("Pods/fmt/include/fmt/base.h")
-          txt = base_h.read_text(encoding="utf-8")
-          patched = txt.replace(
-              "#if defined(__cpp_consteval) && !FMT_MSC_VERSION",
-              "#if 0 && defined(__cpp_consteval) && !FMT_MSC_VERSION",
-          )
-          if patched != txt:
-              base_h.write_text(patched, encoding="utf-8")
-              print("Patched Pods/fmt/include/fmt/base.h")
+          # В fmt 11.0.2 отключаем consteval в base.h, если используется макрос FMT_USE_CONSTEVAL / consteval
+          for p in Path("Pods/fmt").rglob("*.h"):
+              txt = p.read_text(encoding="utf-8", errors="ignore")
+              orig = txt
+              txt = txt.replace("#if defined(__cpp_consteval)", "#if 0 && defined(__cpp_consteval)")
+              txt = txt.replace("#  elif defined(__cpp_consteval)", "#  elif 0 && defined(__cpp_consteval)")
+              if txt != orig:
+                  p.write_text(txt, encoding="utf-8")
+                  print("Updated:", p)
           EOF
-          fi
 
       - name: Build unsigned xcarchive
         run: |
@@ -52,7 +53,8 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            AD_HOC_CODE_SIGNING_ALLOWED=NO
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
+            OTHER_CPLUSPLUSFLAGS='$(inherited) -DFMT_USE_CONSTEVAL=0'
 
       - name: Package .ipa from .xcarchive
         run: |
