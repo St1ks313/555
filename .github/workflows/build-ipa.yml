@@ -25,23 +25,6 @@ jobs:
         working-directory: ios
         run: pod install
 
-      - name: Disable fmt consteval for modern Apple Clang
-        working-directory: ios
-        run: |
-          python3 - <<'EOF'
-          from pathlib import Path
-
-          # В fmt 11.0.2 отключаем consteval в base.h, если используется макрос FMT_USE_CONSTEVAL / consteval
-          for p in Path("Pods/fmt").rglob("*.h"):
-              txt = p.read_text(encoding="utf-8", errors="ignore")
-              orig = txt
-              txt = txt.replace("#if defined(__cpp_consteval)", "#if 0 && defined(__cpp_consteval)")
-              txt = txt.replace("#  elif defined(__cpp_consteval)", "#  elif 0 && defined(__cpp_consteval)")
-              if txt != orig:
-                  p.write_text(txt, encoding="utf-8")
-                  print("Updated:", p)
-          EOF
-
       - name: Build unsigned xcarchive
         run: |
           xcodebuild archive \
@@ -53,8 +36,7 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            AD_HOC_CODE_SIGNING_ALLOWED=NO \
-            OTHER_CPLUSPLUSFLAGS='$(inherited) -DFMT_USE_CONSTEVAL=0'
+            AD_HOC_CODE_SIGNING_ALLOWED=NO
 
       - name: Package .ipa from .xcarchive
         run: |
