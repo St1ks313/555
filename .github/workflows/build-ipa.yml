@@ -32,8 +32,7 @@ jobs:
           rm -rf build ../DerivedData
           WORKSPACE=$(find . -maxdepth 2 -name "*.xcworkspace" | head -n 1)
           if [ -n "$WORKSPACE" ]; then
-            xcodebuild -list -workspace "$WORKSPACE"
-            SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log((d.workspace?.schemes?.[0]) || '');")
+            SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); const s=d.workspace?.schemes||[]; console.log(s.includes('LEDController') ? 'LEDController' : (s.find(x=>!x.startsWith('Pods-') && !x.includes('_privacy')) || s[0] || ''));")
             echo "Using workspace: $WORKSPACE, scheme: $SCHEME"
             xcodebuild -workspace "$WORKSPACE" \
               -scheme "$SCHEME" \
@@ -46,8 +45,7 @@ jobs:
               build
           else
             PROJECT=$(find . -maxdepth 2 -name "*.xcodeproj" | head -n 1)
-            xcodebuild -list -project "$PROJECT"
-            SCHEME=$(xcodebuild -list -project "$PROJECT" -json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log((d.project?.schemes?.[0]) || '');")
+            SCHEME=$(xcodebuild -list -project "$PROJECT" -json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); const s=d.project?.schemes||[]; console.log(s.includes('LEDController') ? 'LEDController' : (s[0] || ''));")
             echo "Using project: $PROJECT, scheme: $SCHEME"
             xcodebuild -project "$PROJECT" \
               -scheme "$SCHEME" \
