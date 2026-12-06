@@ -1,13 +1,22 @@
 name: Build Unsigned iOS IPA
 
 on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
   workflow_dispatch:
+
 jobs:
   build-ipa:
-    runs-on: macos-latest
+    runs-on: macos-26-arm64
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Select Xcode 26.6
+        run: sudo xcode-select -switch /Applications/Xcode_26.6.app/Contents/Developer
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -15,37 +24,30 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Install JS dependencies
+      - name: Install Node dependencies
         run: npm ci
 
-      - name: Install CocoaPods dependencies
+      - name: Install CocoaPods
         working-directory: ios
-        run: pod install
+        run: pod install --repo-update
 
       - name: Build unsigned xcarchive
         run: |
+          mkdir -p /Users/runner/work/_temp/build
           xcodebuild archive \
             -workspace ios/LEDController.xcworkspace \
             -scheme LEDController \
             -configuration Release \
             -sdk iphoneos \
-            -archivePath "$RUNNER_TEMP/build/LEDController.xcarchive" \
-            CODE_SIGN_IDENTITY="" \
+            -destination 'generic/platform=iOS' \
+            -archivePath /Users/runner/work/_temp/build/LEDController.xcarchive \
+            CODE_SIGN_IDENTITY= \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             AD_HOC_CODE_SIGNING_ALLOWED=NO
 
-      - name: Package .ipa from .xcarchive
+      - name: Package unsigned IPA
         run: |
-          APP_PATH=$(find "$RUNNER_TEMP/build/LEDController.xcarchive/Products/Applications" -name "*.app" -maxdepth 1 | head -n 1)
+          APP_PATH=$(find /Users/runner/work/_temp/build/LEDController.xcarchive/Products/Applications -maxdepth 1 -name "*.app" | head -n 1)
           test -n "$APP_PATH"
-          mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/$(basename "$APP_PATH")"
-          cd "$RUNNER_TEMP/ipa"
-          zip -qry "$RUNNER_TEMP/led-controller-unsigned.ipa" Payload
-
-      - name: Upload IPA artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: led-controller-ios-ipa
-          path: ${{ runner.temp }}/led-controller-unsigned.ipa
+          mkdir -p /Users/runner/work/_temp/ipa/Payload
