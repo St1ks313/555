@@ -23,7 +23,23 @@ jobs:
 
       - name: Install CocoaPods dependencies
         working-directory: ios
-        run: pod install
+        run: |
+          pod install
+          if [ -f Pods/fmt/include/fmt/base.h ]; then
+            python3 - <<'EOF'
+          from pathlib import Path
+
+          base_h = Path("Pods/fmt/include/fmt/base.h")
+          txt = base_h.read_text(encoding="utf-8")
+          patched = txt.replace(
+              "#if defined(__cpp_consteval) && !FMT_MSC_VERSION",
+              "#if 0 && defined(__cpp_consteval) && !FMT_MSC_VERSION",
+          )
+          if patched != txt:
+              base_h.write_text(patched, encoding="utf-8")
+              print("Patched Pods/fmt/include/fmt/base.h")
+          EOF
+          fi
 
       - name: Build unsigned xcarchive
         run: |
