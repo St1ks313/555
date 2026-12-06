@@ -24,9 +24,6 @@ jobs:
             npx expo prebuild --platform ios --non-interactive
           fi
           cd ios
-          if [ -f "Podfile" ]; then
-            printf "\npost_install do |installer|\n  installer.pods_project.targets.each do |target|\n    if target.name == 'fmt'\n      target.build_configurations.each do |config|\n        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['\$(inherited)']\n        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'FMT_USE_CONSTEXPR=0'\n        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'FMT_CONSTEVAL='\n      end\n    end\n  end\nend\n" >> Podfile
-          fi
           pod install --repo-update
 
       - name: Build Xcode Archive (unsigned)
@@ -43,6 +40,7 @@ jobs:
               -sdk iphoneos \
               -derivedDataPath ../DerivedData \
               GCC_TREAT_WARNINGS_AS_ERRORS=NO \
+              OTHER_CPLUSPLUSFLAGS="\$(inherited) -DFMT_USE_CONSTEXPR=0 -DFMT_CONSTEVAL=" \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGN_IDENTITY="" \
@@ -57,6 +55,7 @@ jobs:
               -sdk iphoneos \
               -derivedDataPath ../DerivedData \
               GCC_TREAT_WARNINGS_AS_ERRORS=NO \
+              OTHER_CPLUSPLUSFLAGS="\$(inherited) -DFMT_USE_CONSTEXPR=0 -DFMT_CONSTEVAL=" \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGN_IDENTITY="" \
