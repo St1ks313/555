@@ -21,19 +21,9 @@ jobs:
       - name: Install JS dependencies
         run: npm ci
 
-      - name: Setup Ruby & Bundler
-        uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
-
       - name: Install CocoaPods dependencies
         working-directory: ios
-        run: |
-          if [ -f ../Gemfile ] && bundle check >/dev/null 2>&1; then
-            bundle exec pod install
-          else
-            pod install
-          fi
+        run: pod install
 
       - name: Build unsigned xcarchive
         run: |
