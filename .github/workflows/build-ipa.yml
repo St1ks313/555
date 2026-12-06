@@ -9,14 +9,11 @@ on:
 
 jobs:
   build-ipa:
-    runs-on: macos-26-arm64
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Select Xcode 26.6
-        run: sudo xcode-select -switch /Applications/Xcode_26.6.app/Contents/Developer
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
