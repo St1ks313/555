@@ -25,6 +25,9 @@ jobs:
           fi
           cd ios
           pod install --repo-update
+          if [ -f "Pods/fmt/include/fmt/base.h" ]; then
+            LC_ALL=C sed -i '' 's/consteval basic_format_string(/FMT_INLINE basic_format_string(/g' Pods/fmt/include/fmt/base.h || true
+          fi
 
       - name: Build Xcode Archive (unsigned)
         run: |
@@ -39,6 +42,7 @@ jobs:
               -configuration Release \
               -sdk iphoneos \
               -derivedDataPath ../DerivedData \
+              GCC_TREAT_WARNINGS_AS_ERRORS=NO \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGN_IDENTITY="" \
@@ -52,6 +56,7 @@ jobs:
               -configuration Release \
               -sdk iphoneos \
               -derivedDataPath ../DerivedData \
+              GCC_TREAT_WARNINGS_AS_ERRORS=NO \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGN_IDENTITY="" \
