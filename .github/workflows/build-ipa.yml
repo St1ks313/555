@@ -13,37 +13,52 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install JS dependencies
         run: npm install --legacy-peer-deps
 
-      - name: Install CocoaPods
+      - name: Prepare iOS project & CocoaPods
         run: |
-          if [ -d "ios" ]; then
-            cd ios && pod install
-          else
-            npx expo prebuild --platform ios --non-interactive && (cd ios && pod install)
+          if [ ! -d "ios" ]; then
+            npx expo prebuild --platform ios --non-interactive
           fi
+          cd ios
+          pod install --repo-update
 
       - name: Build Xcode Archive (unsigned)
         run: |
-          WORKSPACE=$(find ios -maxdepth 1 -name "*.xcworkspace" | head -n 1)
-          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
-          xcodebuild -workspace "$WORKSPACE" \
-            -scheme "$SCHEME" \
-            -configuration Release \
-            -sdk iphoneos \
-            -archivePath build/App.xcarchive \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            archive
+          cd ios
+          WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -n 1)
+          if [ -n "$WORKSPACE" ]; then
+            SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log((d.workspace?.schemes?.[0]) || '');")
+            xcodebuild -workspace "$WORKSPACE" \
+              -scheme "$SCHEME" \
+              -configuration Release \
+              -sdk iphoneos \
+              -archivePath build/App.xcarchive \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              archive
+          else
+            PROJECT=$(find . -maxdepth 1 -name "*.xcodeproj" | head -n 1)
+            SCHEME=$(xcodebuild -list -project "$PROJECT" -json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log((d.project?.schemes?.[0]) || '');")
+            xcodebuild -project "$PROJECT" \
+              -scheme "$SCHEME" \
+              -configuration Release \
+              -sdk iphoneos \
+              -archivePath build/App.xcarchive \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              archive
+          fi
 
       - name: Package Unsigned IPA
         run: |
           mkdir -p build/Payload
-          cp -r build/App.xcarchive/Products/Applications/*.app build/Payload/
+          cp -r ios/build/App.xcarchive/Products/Applications/*.app build/Payload/
           cd build && zip -r LEDController-unsigned.ipa Payload
 
       - name: Upload IPA Artifact
