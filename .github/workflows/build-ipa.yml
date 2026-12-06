@@ -30,41 +30,43 @@ jobs:
         run: |
           cd ios
           rm -rf build ../DerivedData
-          WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -n 1)
+          WORKSPACE=$(find . -maxdepth 2 -name "*.xcworkspace" | head -n 1)
           if [ -n "$WORKSPACE" ]; then
+            xcodebuild -list -workspace "$WORKSPACE"
             SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log((d.workspace?.schemes?.[0]) || '');")
+            echo "Using workspace: $WORKSPACE, scheme: $SCHEME"
             xcodebuild -workspace "$WORKSPACE" \
               -scheme "$SCHEME" \
               -configuration Release \
               -sdk iphoneos \
               -derivedDataPath ../DerivedData \
-              -archivePath build/App.xcarchive \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGN_IDENTITY="" \
-              archive
+              build
           else
-            PROJECT=$(find . -maxdepth 1 -name "*.xcodeproj" | head -n 1)
+            PROJECT=$(find . -maxdepth 2 -name "*.xcodeproj" | head -n 1)
+            xcodebuild -list -project "$PROJECT"
             SCHEME=$(xcodebuild -list -project "$PROJECT" -json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log((d.project?.schemes?.[0]) || '');")
+            echo "Using project: $PROJECT, scheme: $SCHEME"
             xcodebuild -project "$PROJECT" \
               -scheme "$SCHEME" \
               -configuration Release \
               -sdk iphoneos \
               -derivedDataPath ../DerivedData \
-              -archivePath build/App.xcarchive \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
               CODE_SIGN_IDENTITY="" \
-              archive
+              build
           fi
 
       - name: Package Unsigned IPA
         run: |
           mkdir -p build/Payload
-          APP_PATH=$(find ios/build/App.xcarchive DerivedData -path "*Release-iphoneos/*.app" -o -path "*/Products/Applications/*.app" 2>/dev/null | head -n 1)
+          APP_PATH=$(find DerivedData -name "*.app" 2>/dev/null | head -n 1)
           if [ -z "$APP_PATH" ]; then
-            echo "No .app found. Searching all .app files:"
-            find . -name "*.app" -maxdepth 6 || true
+            echo "No .app found in DerivedData. Searching all .app files:"
+            find . -name "*.app" 2>/dev/null || true
             exit 1
           fi
           echo "Found app: $APP_PATH"
