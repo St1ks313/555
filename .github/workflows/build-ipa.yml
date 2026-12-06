@@ -29,6 +29,7 @@ jobs:
       - name: Build Xcode Archive (unsigned)
         run: |
           cd ios
+          rm -rf build ../DerivedData
           WORKSPACE=$(find . -maxdepth 1 -name "*.xcworkspace" | head -n 1)
           if [ -n "$WORKSPACE" ]; then
             SCHEME=$(xcodebuild -list -workspace "$WORKSPACE" -json | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log((d.workspace?.schemes?.[0]) || '');")
@@ -36,6 +37,7 @@ jobs:
               -scheme "$SCHEME" \
               -configuration Release \
               -sdk iphoneos \
+              -derivedDataPath ../DerivedData \
               -archivePath build/App.xcarchive \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
@@ -48,6 +50,7 @@ jobs:
               -scheme "$SCHEME" \
               -configuration Release \
               -sdk iphoneos \
+              -derivedDataPath ../DerivedData \
               -archivePath build/App.xcarchive \
               CODE_SIGNING_ALLOWED=NO \
               CODE_SIGNING_REQUIRED=NO \
@@ -58,7 +61,14 @@ jobs:
       - name: Package Unsigned IPA
         run: |
           mkdir -p build/Payload
-          cp -r ios/build/App.xcarchive/Products/Applications/*.app build/Payload/
+          APP_PATH=$(find ios/build/App.xcarchive DerivedData -path "*Release-iphoneos/*.app" -o -path "*/Products/Applications/*.app" 2>/dev/null | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "No .app found. Searching all .app files:"
+            find . -name "*.app" -maxdepth 6 || true
+            exit 1
+          fi
+          echo "Found app: $APP_PATH"
+          cp -r "$APP_PATH" build/Payload/
           cd build && zip -r LEDController-unsigned.ipa Payload
 
       - name: Upload IPA Artifact
