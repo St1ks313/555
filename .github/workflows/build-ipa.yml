@@ -24,10 +24,10 @@ jobs:
             npx expo prebuild --platform ios --non-interactive
           fi
           cd ios
-          pod install --repo-update
-          if [ -f "Pods/fmt/include/fmt/base.h" ]; then
-            LC_ALL=C sed -i '' 's/consteval basic_format_string(/FMT_INLINE basic_format_string(/g' Pods/fmt/include/fmt/base.h || true
+          if [ -f "Podfile" ]; then
+            printf "\npost_install do |installer|\n  installer.pods_project.targets.each do |target|\n    if target.name == 'fmt'\n      target.build_configurations.each do |config|\n        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['\$(inherited)']\n        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'FMT_USE_CONSTEXPR=0'\n        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'FMT_CONSTEVAL='\n      end\n    end\n  end\nend\n" >> Podfile
           fi
+          pod install --repo-update
 
       - name: Build Xcode Archive (unsigned)
         run: |
