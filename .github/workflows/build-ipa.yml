@@ -51,3 +51,13 @@ jobs:
           APP_PATH=$(find /Users/runner/work/_temp/build/LEDController.xcarchive/Products/Applications -maxdepth 1 -name "*.app" | head -n 1)
           test -n "$APP_PATH"
           mkdir -p /Users/runner/work/_temp/ipa/Payload
+          cp -R "$APP_PATH" /Users/runner/work/_temp/ipa/Payload/
+          cd /Users/runner/work/_temp/ipa
+          zip -r -y /Users/runner/work/_temp/build/LEDController-unsigned.ipa Payload
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEDController-unsigned-ipa
+          path: /Users/runner/work/_temp/build/LEDController-unsigned.ipa
+          if-no-files-found: error
