@@ -1,108 +1,138 @@
-🎨 LEDController
 
-Control your LED lighting directly from your iPhone.
+# 🎨 LEDController
 
-A Bluetooth LED controller application built with React Native and TypeScript.
+**Control your LED lighting. Anytime. Anywhere.**
 
-⸻
+A mobile application for controlling BJ_LED_M Bluetooth LED controllers, built with React Native and TypeScript.
 
-📱 iOS Release
+![iOS](https://img.shields.io/badge/iOS-1.0.0-blue?logo=apple)
+![React Native](https://img.shields.io/badge/React_Native-0.81.1-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript)
 
-Version 1.0.0 is here!
+---
 
-The first iOS release of LEDController is available.
+## 📲 Download
 
-⬇️ Download
+### LEDController for iOS
 
-Download LEDController v1.0.0 (IPA)
+**Version 1.0.0 — First iOS Release**
 
-Information	Details
-Version	1.0.0
-Platform	iOS
-Format	IPA
-Build	Unsigned
+Get the latest IPA package:
 
-Installation options:
+👉 **[DOWNLOAD IPA — v1.0.0](https://github.com/St1ks313/LEDController/releases/tag/v1.0.0)**
 
-* Feather
-* AltStore
-* SideStore
-* TrollStore (compatible devices only)
+- Platform: iOS
+- Version: 1.0.0
+- Format: IPA
+- Build: Unsigned
 
-The IPA requires signing unless installed through a compatible method that supports its signature state.
+**Installation methods:**
+- Feather
+- AltStore
+- SideStore
+- TrollStore (compatible devices only)
 
-View release details →
+> The IPA is unsigned and may require signing before installation.
 
-⸻
+[View release notes](https://github.com/St1ks313/LEDController/releases/tag/v1.0.0)
 
-✨ Features
+---
 
-🔗 Bluetooth Connectivity
+## ✨ Features
 
-* Automatic discovery of BJ_LED_M devices
-* Bluetooth Low Energy communication
-* Multiple device support
+### 🔗 Bluetooth
+- Automatic device discovery
+- Bluetooth Low Energy connectivity
+- Multiple LED controller support
+- Connection management
 
-🎨 Color Control
+### 🎨 Color Control
+- RGB color adjustment
+- 18 preset colors
+- Real-time color preview
 
-* Interactive RGB color picker
-* 18 preset colors
-* Real-time color adjustment
+### 💡 Brightness
+- Adjustable brightness (0–255)
+- Independent brightness control
 
-💡 Brightness Control
+### 🎵 Music Modes
+- 🌈 Rainbow
+- 🔥 Bass
+- ⚡ Energy
 
-* Brightness adjustment from 0 to 255
-* Smooth brightness control
+### 🌙 Interface
+- Modern dark theme
+- Simple navigation
+- Dedicated control screens
 
-🎵 Music Modes
+---
 
-* Rainbow
-* Bass
-* Energy
+## 🛠 Technology
 
-🌙 Interface
+- React Native 0.81.1
+- React 19.1
+- TypeScript
+- react-native-ble-plx
+- Bluetooth Low Energy
 
-* Modern dark theme
-* Simple navigation
-* Dedicated control screens
+---
 
-⸻
-
-🛠 Built With
-
-* React Native
-* TypeScript
-* React
-* react-native-ble-plx
-
-⸻
-
-🔌 Supported Controllers
+## 🔌 Supported Devices
 
 Designed for compatible BJ_LED_M Bluetooth LED controllers.
 
-Communication Protocol
+### Communication Protocol
 
+```text
 [0x69, 0x96, 0x05, 0x02, R, G, B, Brightness]
+```
 
-⸻
+---
 
-📦 Releases
+## 🚀 Development
 
-Version	Platform	Status
-v1.0.0	iOS	Released
+Clone the repository:
 
-See all releases
+```bash
+git clone https://github.com/St1ks313/LEDController.git
+cd LEDController
+```
 
-⸻
+Install dependencies:
 
-🙏 Credits
+```bash
+npm install
+```
 
-This project is based on the original work by SidmoGoesBrrr.
+Start the development server:
+
+```bash
+npm start
+```
+
+---
+
+## 📦 Releases
+
+**Latest version: v1.0.0**
+
+[Explore all releases](https://github.com/St1ks313/LEDController/releases)
+
+---
+
+## 🙏 Credits
+
+This project is based on the original work by [SidmoGoesBrrr](https://github.com/SidmoGoesBrrr).
 
 Thanks to the original author and contributors.
 
-⸻
+---
+
+## 📄 License
+
+MIT License. See the original license and retain all required copyright notices.
+
+---
 
 <p align="center">
   Made with ❤️ using React Native
