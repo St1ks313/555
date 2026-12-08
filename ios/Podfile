@@ -8,11 +8,18 @@ require Pod::Executable.execute_command('node', ['-p',
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Podfile with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
 target 'LEDController' do
   config = use_native_modules!
 
   use_react_native!(
     :path => config[:reactNativePath],
+    # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
@@ -24,23 +31,10 @@ target 'LEDController' do
     )
 
     installer.pods_project.targets.each do |target|
-      target.build_configurations.each do |build_config|
-        build_config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
-        build_config.build_settings['CODE_SIGNING_REQUIRED'] = 'NO'
-        build_config.build_settings['CODE_SIGN_IDENTITY'] = ''
-      end
-
-      if target.name == 'fmt'
-        target.build_configurations.each do |build_config|
-          defs = build_config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] || ['$(inherited)']
-          defs = [defs] if defs.is_a?(String)
-          defs << 'FMT_CONSTEVAL=""'
-          build_config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = defs.uniq
-
-          cxx_flags = build_config.build_settings['OTHER_CPLUSPLUSFLAGS'] || '$(inherited)'
-          unless cxx_flags.include?('FMT_CONSTEVAL')
-            build_config.build_settings['OTHER_CPLUSPLUSFLAGS'] = "#{cxx_flags} -DFMT_CONSTEVAL=\"\""
-          end
+      target.build_configurations.each do |config|
+        if target.name == 'fmt'
+          defs = config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
+          defs << 'FMT_USE_CONSTEVAL=0' unless defs.include?('FMT_USE_CONSTEVAL=0')
         end
       end
     end
