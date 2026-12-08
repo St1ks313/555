@@ -32,29 +32,20 @@ jobs:
         run: |
           python3 - <<'EOF'
           import os
-          import re
           from pathlib import Path
 
           fmt_dir = Path("ios/Pods/fmt/include/fmt")
-          patched_files = []
+          footer = "\n#ifdef FMT_USE_CONSTEVAL\n#undef FMT_USE_CONSTEVAL\n#endif\n#define FMT_USE_CONSTEVAL 0\n#ifdef FMT_CONSTEVAL\n#undef FMT_CONSTEVAL\n#endif\n#define FMT_CONSTEVAL\n"
 
+          count = 0
           for header in fmt_dir.rglob("*.h"):
               os.chmod(header, 0o644)
               text = header.read_text(encoding="utf-8")
-              updated = text
+              if footer not in text:
+                  header.write_text(text + footer, encoding="utf-8")
+                  count += 1
 
-              # 1. Убираем consteval из макросов FMT_CONSTEVAL
-              updated = re.sub(r'(#define\s+FMT_CONSTEVAL\s+)consteval\b', r'\1', updated)
-
-              # 2. Принудительно отключаем consteval в ключевых заголовках fmt
-              if header.name in ("base.h", "format.h") and "#define FMT_USE_CONSTEVAL 0" not in updated:
-                  updated = "#define FMT_USE_CONSTEVAL 0\n" + updated
-
-              if updated != text:
-                  header.write_text(updated, encoding="utf-8")
-                  patched_files.append(str(header))
-
-          print("Patched headers:", patched_files)
+          print(f"Appended override footer to {count} headers")
           EOF
 
       - name: Build unsigned xcarchive
