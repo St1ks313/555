@@ -28,6 +28,9 @@ jobs:
         working-directory: ios
         run: pod install --repo-update
 
+      - name: Inspect fmt format-inl.h around line 1394
+        run: nl -ba ios/Pods/fmt/include/fmt/format-inl.h | sed -n '1380,1410p'
+
       - name: Build unsigned xcarchive
         run: |
           mkdir -p /Users/runner/work/_temp/build
