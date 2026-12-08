@@ -35,32 +35,23 @@ jobs:
           import re
           from pathlib import Path
 
-          fmt_include = Path("ios/Pods/fmt/include/fmt")
-          fmt_src = Path("ios/Pods/fmt/src")
+          fmt_dir = Path("ios/Pods/fmt/include/fmt")
           patched = []
 
-          for folder in (fmt_include, fmt_src):
-              if not folder.exists():
-                  continue
-              for f in folder.rglob("*"):
-                  if f.suffix not in (".h", ".cc", ".cpp", ".ipp"):
-                      continue
-                  os.chmod(f, 0o644)
-                  orig = f.read_text(encoding="utf-8")
-                  text = orig
+          for header in fmt_dir.rglob("*.h"):
+              os.chmod(header, 0o644)
+              text = header.read_text(encoding="utf-8")
+              updated = re.sub(
+                  r'^(\s*#define\s+FMT_STRING\(s\)\s+).*$',
+                  r'\1(s)',
+                  text,
+                  flags=re.MULTILINE,
+              )
+              if updated != text:
+                  header.write_text(updated, encoding="utf-8")
+                  patched.append(str(header))
 
-                  # Отключаем consteval в макросах и ключевых словах fmt для Xcode 26
-                  text = re.sub(r'#define\s+FMT_USE_CONSTEVAL\s+1', '#define FMT_USE_CONSTEVAL 0', text)
-                  text = re.sub(r'\bFMT_CONSTEVAL\b', '', text)
-                  text = re.sub(r'\bconsteval\b', '', text)
-
-                  if text != orig:
-                      f.write_text(text, encoding="utf-8")
-                      patched.append(str(f))
-
-          print(f"Patched {len(patched)} files:")
-          for p in patched:
-              print(" -", p)
+          print("Patched FMT_STRING in:", patched)
           EOF
 
       - name: Build unsigned xcarchive
