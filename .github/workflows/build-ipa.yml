@@ -28,8 +28,17 @@ jobs:
         working-directory: ios
         run: pod install --repo-update
 
-      - name: Inspect fmt format-inl.h around line 1394
-        run: nl -ba ios/Pods/fmt/include/fmt/format-inl.h | sed -n '1380,1410p'
+      - name: Patch fmt format-inl.h consteval issue
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          p = Path("ios/Pods/fmt/include/fmt/format-inl.h")
+          text = p.read_text(encoding="utf-8")
+          text = text.replace('FMT_STRING("{:x}")', '"{:x}"')
+          text = text.replace('FMT_STRING("{:08x}")', '"{:08x}"')
+          text = text.replace('FMT_STRING("p{}")', '"p{}"')
+          p.write_text(text, encoding="utf-8")
+          EOF
 
       - name: Build unsigned xcarchive
         run: |
