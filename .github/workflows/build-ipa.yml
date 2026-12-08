@@ -32,19 +32,34 @@ jobs:
         run: |
           python3 - <<'EOF'
           import os
+          import re
           from pathlib import Path
 
           fmt_dir = Path("ios/Pods/fmt/include/fmt")
+          patched_files = []
+
           for header in fmt_dir.rglob("*.h"):
               os.chmod(header, 0o644)
               text = header.read_text(encoding="utf-8")
-              updated = text.replace("#define FMT_CONSTEVAL consteval", "#define FMT_CONSTEVAL")
+              updated = text
+
+              # 1. Убираем consteval из макросов FMT_CONSTEVAL
+              updated = re.sub(r'(#define\s+FMT_CONSTEVAL\s+)consteval\b', r'\1', updated)
+
+              # 2. Принудительно отключаем consteval в ключевых заголовках fmt
+              if header.name in ("base.h", "format.h") and "#define FMT_USE_CONSTEVAL 0" not in updated:
+                  updated = "#define FMT_USE_CONSTEVAL 0\n" + updated
+
               if updated != text:
                   header.write_text(updated, encoding="utf-8")
+                  patched_files.append(str(header))
+
+          print("Patched headers:", patched_files)
           EOF
 
       - name: Build unsigned xcarchive
         run: |
+          rm -rf ~/Library/Developer/Xcode/DerivedData/LEDController-*
           mkdir -p /Users/runner/work/_temp/build
           xcodebuild archive \
             -workspace ios/LEDController.xcworkspace \
