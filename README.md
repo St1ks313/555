@@ -1,214 +1,175 @@
-# 🎨 LED Controller App
+🎨 LEDController
 
-A custom React Native mobile app for controlling BJ_LED_M Bluetooth LED devices. Features intuitive RGB color control, brightness adjustment, preset colors, and audio-reactive lighting modes.
+<p align="center">
+  **Control your LED lighting directly from your iPhone.**
 
-<div align="center">
+A React Native application for controlling BJ_LED_M Bluetooth LED controllers.
 
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Bluetooth](https://img.shields.io/badge/Bluetooth-0082FC?style=for-the-badge&logo=bluetooth&logoColor=white)
-![iOS](https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=ios&logoColor=white)
-![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+  <img src="https://img.shields.io/badge/iOS-v1.0.0-blue?logo=apple" />
+  <img src="https://img.shields.io/badge/React_Native-0.81.1-61DAFB?logo=react" />
+  <img src="https://img.shields.io/badge/TypeScript-Enabled-3178C6?logo=typescript" />
+</p>
 
-</div>
+⸻
 
-## ✨ Features
+📱 iOS Release — v1.0.0
 
-### 🔗 **Bluetooth Connectivity**
-- Automatic discovery of BJ_LED_M devices
-- Persistent BLE connections with connection pooling
-- Multi-device support - control multiple LED strips simultaneously
-- Robust error handling and connection recovery
+The first iOS release of LEDController is now available!
 
-### 🎨 **Advanced Color Control**
-- **Brightness Control**: Dedicated brightness slider with real-time feedback
-- **RGB Sliders**: Precise red, green, and blue color adjustment
-- **18 Preset Colors**: Quick access to popular colors including:
-  - Primary colors (Red, Green, Blue)
-  - Secondary colors (Yellow, Cyan, Magenta)
-  - Custom colors (Coral, Violet, Turquoise, Gold, etc.)
-- **Live Preview**: Real-time color preview with brightness visualization
+An IPA build has been prepared for installation on iOS devices.
 
-### 🎵 **Audio-Reactive Mode**
-- **Mic Mode**: Transform your LEDs into audio-reactive lighting
-- **Multiple Color Patterns**: Rainbow, Bass, and Energy modes
-- **Sensitivity Controls**: Adjustable audio sensitivity (Low/Med/High)
-- **Max Brightness Limiting**: Control maximum brightness for audio mode
+<p align="center">
+  <a href="https://github.com/St1ks313/LEDController/releases/tag/v1.0.0">
+    **⬇️ DOWNLOAD IPA — v1.0.0**
+  </a>
+</p>
 
-### 📱 **User Experience**
-- Clean, modern dark theme interface
-- Intuitive tab-based navigation (Devices, Control, Mic)
-- Real-time device status and connection feedback
-- Optimized for both iOS and Android
+Release information:
 
-## 🚀 Quick Start
+* Version: 1.0.0
+* Platform: iOS
+* Package: .ipa
+* Build type: Unsigned
+* Installation: Sideloading
 
-### Prerequisites
+Supported installation tools:
 
-Make sure you have completed the [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment) guide.
+* Feather
+* AltStore
+* SideStore
+* TrollStore (compatible devices only)
 
-### Installation
+The IPA is unsigned. It requires a compatible installation method and, where applicable, signing before installation.
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/SidmoGoesBrrr/led-controller-app.git
-   cd led-controller-app
-   ```
+View all releases
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+⸻
 
-3. **iOS Setup** (iOS only)
-   ```bash
-   cd ios
-   bundle install
-   bundle exec pod install
-   cd ..
-   ```
+✨ Features
 
-4. **Start Metro server**
-   ```bash
-   npm start
-   ```
+🔗 Bluetooth Connectivity
 
-5. **Run the app**
-   
-   For Android:
-   ```bash
-   npm run android
-   ```
-   
-   For iOS:
-   ```bash
-   npm run ios
-   ```
+* Automatic discovery of BJ_LED_M devices
+* Bluetooth Low Energy communication
+* Multiple device support
+* Connection management
 
-## 🔧 How to Use
+🎨 Color Control
 
-### 1. **Device Setup**
-- Navigate to the "Devices" tab
-- Tap "Start Scan" to discover nearby BJ_LED_M devices
-- Select your LED devices from the list
-- Multiple devices can be selected for synchronized control
+* Interactive color wheel
+* RGB color adjustment
+* 18 preset colors
+* Real-time color preview
 
-### 2. **Color Control**
-- Switch to the "Control" tab
-- Use the **Brightness** slider to adjust overall brightness (0-255)
-- Fine-tune colors with individual **RGB sliders**
-- Tap any **preset color** for instant color changes
-- Live preview shows your selected color and brightness
+💡 Brightness Control
 
-### 3. **Audio-Reactive Mode**
-- Go to the "Mic" tab
-- Tap the microphone button to start audio listening
-- Choose from different color modes:
-  - 🌈 **Rainbow**: Cycles through full color spectrum
-  - 🔥 **Bass**: Red/orange colors for bass-heavy music
-  - ⚡ **Energy**: Blue/white for high-energy sounds
-- Adjust sensitivity and maximum brightness as needed
+* Adjustable brightness from 0 to 255
+* Easy brightness adjustment
+* Direct control of LED lighting
 
-## 🛠 Technical Details
+🎵 Lighting Modes
 
-### Architecture
-- **React Native 0.81.1** with TypeScript
-- **Bluetooth Low Energy (BLE)** via `react-native-ble-plx`
-- **Persistent Connection Management** with connection pooling
-- **Sequential Command Processing** to prevent BLE interference
-- **MTU Optimization** for better data transmission
+* Rainbow
+* Bass
+* Energy
+* Adjustable sensitivity settings
 
-### BLE Communication
-- Service discovery and characteristic caching
-- Custom command protocol for BJ_LED_M devices
-- Command format: `[0x69, 0x96, 0x05, 0x02, R, G, B, Brightness]`
-- Automatic connection recovery and error handling
+🌙 User Interface
 
-### Performance Features
-- Connection pooling for multiple devices
-- Characteristic caching to avoid repeated service discovery
-- Sequential command processing to prevent conflicts
-- Optimized timeout handling (10s connection, 100ms command delay)
+* Modern dark interface
+* Simple navigation
+* Dedicated Devices, Control and Mic sections
 
-## 🎯 Supported Devices
+⸻
 
-This app is specifically designed for **BJ_LED_M** Bluetooth LED controllers. These devices typically control:
-- LED light strips
-- RGB LED panels
-- Decorative LED fixtures
-- Custom LED installations
+🛠 Technology Stack
 
-## 🔧 Development
+Technology	Purpose
+React Native	Mobile application
+TypeScript	Application logic
+react-native-ble-plx	Bluetooth Low Energy
+React	UI components
 
-### Project Structure
-```
-src/
-├── components/
-│   ├── ColorPicker.tsx    # RGB control and presets
-│   ├── DeviceList.tsx     # BLE device discovery
-│   └── MicMode.tsx        # Audio-reactive mode
-├── services/
-│   └── BLEService.ts      # Bluetooth communication
-└── App.tsx                # Main navigation
-```
+⸻
 
-### Key Dependencies
-- `react-native-ble-plx` - Bluetooth Low Energy
-- `@react-native-community/slider` - UI sliders
-- `react-native-safe-area-context` - Safe area handling
-- `@react-native-async-storage/async-storage` - Data persistence
+🔌 Supported Devices
 
-### Contributing
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+LEDController is designed for BJ_LED_M Bluetooth LED controllers.
 
-## 📱 Screenshots
+The application communicates with compatible devices using Bluetooth Low Energy (BLE).
 
-*Coming soon - screenshots of the app in action*
+Communication Protocol
 
-## 🐛 Troubleshooting
+[0x69, 0x96, 0x05, 0x02, R, G, B, Brightness]
 
-### Common Issues
+Where:
 
-**BLE Connection Failed**
-- Ensure your LED device is powered on and in pairing mode
-- Check that Bluetooth permissions are granted
-- Try restarting the app and rescanning
+* R — Red (0–255)
+* G — Green (0–255)
+* B — Blue (0–255)
+* Brightness — Brightness (0–255)
 
-**Commands Not Reaching LEDs**
-- Verify device selection in the Devices tab
-- Check Bluetooth connection stability
-- Ensure the LED device is within range
+⸻
 
-**Audio Mode Not Working**
-- Grant microphone permissions when prompted
-- Check device volume and microphone functionality
-- Try adjusting sensitivity settings
+🚀 Development
 
-### Debug Mode
-Enable console logging to see detailed BLE communication:
-- Open React Native debugger
-- Monitor console for connection and command logs
+Clone the repository:
 
-## 📄 License
+git clone https://github.com/St1ks313/LEDController.git
+cd LEDController
 
-This project is open source and available under the [MIT License](LICENSE).
+Install dependencies:
 
-## 🙏 Acknowledgments
+npm install
 
-- Built with [React Native](https://reactnative.dev/)
-- BLE communication powered by [react-native-ble-plx](https://github.com/dotintent/react-native-ble-plx)
-- UI components from [React Native Community](https://github.com/react-native-community)
+Start Metro:
 
----
+npm start
 
-<div align="center">
+Run Android:
 
-**🎨 Transform your space with custom LED lighting! 🎨**
+npm run android
+
+Run iOS:
+
+cd ios
+bundle install
+bundle exec pod install
+cd ..
+npm run ios
+
+⸻
+
+📦 Releases
+
+Version	Platform	Description
+v1.0.0	iOS	Initial iOS release with IPA package
+
+All releases →
+
+⸻
+
+🙏 Credits
+
+This project is based on the original LED Controller application by SidmoGoesBrrr.
+
+Thanks to the original contributors for the initial implementation.
+
+This repository contains the adapted project and its iOS release.
+
+⸻
+
+📄 License
+
+This project is distributed under the MIT License. Please see the original license and retain its required copyright notices.
+
+⸻
+
+<p align="center">
+  🎨 **Transform your space with custom LED lighting!** 🎨
 
 Made with ❤️ using React Native
 
-</div>
+LEDController — iOS Release v1.0.0
+
+</p>
