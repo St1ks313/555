@@ -31,13 +31,18 @@ jobs:
       - name: Patch fmt format-inl.h consteval issue
         run: |
           python3 - <<'EOF'
+          import os
           from pathlib import Path
+
           p = Path("ios/Pods/fmt/include/fmt/format-inl.h")
+          os.chmod(p, 0o644)
           text = p.read_text(encoding="utf-8")
-          text = text.replace('FMT_STRING("{:x}")', '"{:x}"')
-          text = text.replace('FMT_STRING("{:08x}")', '"{:08x}"')
-          text = text.replace('FMT_STRING("p{}")', '"p{}"')
-          p.write_text(text, encoding="utf-8")
+          updated = (
+              text.replace('FMT_STRING("{:x}")', '"{:x}"')
+              .replace('FMT_STRING("{:08x}")', '"{:08x}"')
+              .replace('FMT_STRING("p{}")', '"p{}"')
+          )
+          p.write_text(updated, encoding="utf-8")
           EOF
 
       - name: Build unsigned xcarchive
