@@ -32,20 +32,26 @@ jobs:
         run: |
           python3 - <<'EOF'
           import os
+          import re
           from pathlib import Path
 
           fmt_dir = Path("ios/Pods/fmt/include/fmt")
-          footer = "\n#ifdef FMT_USE_CONSTEVAL\n#undef FMT_USE_CONSTEVAL\n#endif\n#define FMT_USE_CONSTEVAL 0\n#ifdef FMT_CONSTEVAL\n#undef FMT_CONSTEVAL\n#endif\n#define FMT_CONSTEVAL\n"
+          patched = []
 
-          count = 0
           for header in fmt_dir.rglob("*.h"):
               os.chmod(header, 0o644)
               text = header.read_text(encoding="utf-8")
-              if footer not in text:
-                  header.write_text(text + footer, encoding="utf-8")
-                  count += 1
+              updated = re.sub(
+                  r'^(\s*#define\s+FMT_STRING\(s\)\s+).*$',
+                  r'\1(s)',
+                  text,
+                  flags=re.MULTILINE,
+              )
+              if updated != text:
+                  header.write_text(updated, encoding="utf-8")
+                  patched.append(str(header))
 
-          print(f"Appended override footer to {count} headers")
+          print("Patched FMT_STRING in:", patched)
           EOF
 
       - name: Build unsigned xcarchive
